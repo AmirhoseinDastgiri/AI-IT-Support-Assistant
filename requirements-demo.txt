@@ -1,0 +1,9 @@
+chromadb==1.5.9
+langchain-core==1.9.4
+langchain-openai==1.8.9
+tzdata==2026.6
+streamlit==1.68.0
+pypdf==7.3.1
+python-docx==1.2.0
+openpyxl==3.1.5
+beautifulsoup4==4.15.0

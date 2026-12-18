@@ -1,0 +1,38 @@
+# Script-level config for the Streamlit pages in app/ (it takes precedence over ../.streamlit/config.toml).
+# The demo app runs on this machine only: listen on the loopback address unless told otherwise,
+# and demo_auth.startup_problem() refuses any non-loopback address.
+[server]
+address = "127.0.0.1"
+
+[client]
+# Never show tracebacks or exception details in the browser; they go to the console only.
+showErrorDetails = "none"
+
+# Rheinbridge look: navy text and surfaces, teal accent. One locked light theme.
+# Contrast (WCAG): navy #0B2545 on white 15.4:1, on #EEF3F8 13.8:1; teal #0C6E6E on white 6.1:1,
+# white on teal buttons 6.1:1, teal on the sidebar #EEF3F8 5.4:1.
+[theme]
+base = "light"
+primaryColor = "#0C6E6E"
+linkColor = "#0C6E6E"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#EEF3F8"
+textColor = "#0B2545"
+borderColor = "#C8D5E3"
+codeBackgroundColor = "#EEF3F8"
+codeTextColor = "#0B2545"
+blueColor = "#1D4E89"
+greenColor = "#0C6E6E"
+baseRadius = "medium"
+dataframeHeaderBackgroundColor = "#0B2545"
+dataframeHeaderTextColor = "#FFFFFF"
+
+[theme.sidebar]
+backgroundColor = "#EEF3F8"
+secondaryBackgroundColor = "#E3EBF3"
+textColor = "#0B2545"
+codeTextColor = "#0B2545"
+codeBackgroundColor = "#E3EBF3"
+borderColor = "#C8D5E3"
+primaryColor = "#0C6E6E"
+linkColor = "#0C6E6E"

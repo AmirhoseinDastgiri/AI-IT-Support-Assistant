@@ -1,0 +1,44 @@
+{
+  "purpose": "Synthetic EML retrieval and grounded-answer smoke tests. Do not index this file.",
+  "cases": [
+    {
+      "id": "eml-001",
+      "input": "Wann wird der Drucker im 2. Stock gewartet und wo kann ich in der Zwischenzeit drucken?",
+      "expected_source": "EML-001-printer-maintenance.eml",
+      "expected_facts": [
+        "22. Dezember 2026",
+        "18:30 bis 19:15 Uhr (Berlin)",
+        "Ostflügel des 3. Stocks"
+      ]
+    },
+    {
+      "id": "eml-002",
+      "input": "Where and when can I collect a loan laptop for training room B-214, and what code should I bring?",
+      "expected_source": "EML-002-loan-laptop-pickup.eml",
+      "expected_facts": [
+        "temporary Device Support counter B",
+        "17 December 2026, 10:00 to 12:00 Berlin time",
+        "TRAIN-B214"
+      ]
+    },
+    {
+      "id": "eml-003",
+      "input": "Kann ich Dateien in der Teamablage Projekt Nord am 23. Dezember um 07:30 Uhr bearbeiten?",
+      "expected_source": "EML-003-team-drive-read-only.eml",
+      "expected_facts": [
+        "No; the drive is read-only at 07:30",
+        "existing files can still be opened",
+        "editing resumes at 08:00 Berlin time"
+      ]
+    },
+    {
+      "id": "eml-004",
+      "input": "Wie kann ich am 21. Dezember um 10 Uhr in Raum Rhine-4 präsentieren?",
+      "expected_source": "EML-004-meeting-room-display.eml",
+      "expected_facts": [
+        "Wireless screen sharing is unavailable from 09:00 to 11:30 Berlin time",
+        "use the labeled HDMI cable in the table drawer"
+      ]
+    }
+  ]
+}

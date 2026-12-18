@@ -1,0 +1,196 @@
+{
+  "policy_id": "RB-ITSM-PRIORITY-V1",
+  "version": "1.0",
+  "language": "en",
+  "organization": "Rheinbridge IT Solutions GmbH",
+  "scope": "Synthetic training policy for the IT Support Assistant. Not an actual corporate policy. Defines ticket priority only; excludes SLA response targets and deadlines.",
+  "decision_order": [
+    "Evaluate override_rules in order.",
+    "For other incidents, require impact and urgency, then use incident_matrix.",
+    "If required facts are missing, return needs_clarification with no priority. Never treat missing values as false to resolve an ambiguous rule."
+  ],
+  "inputs": {
+    "case_type": {
+      "allowed": [
+        "incident",
+        "general_request"
+      ],
+      "description": "A general request is a question or service request with no reported disruption."
+    },
+    "impact": {
+      "allowed": [
+        "single_user",
+        "multiple_users",
+        "business_wide"
+      ],
+      "description": "Number or organizational scope of affected users."
+    },
+    "urgency": {
+      "allowed": [
+        "routine",
+        "high"
+      ],
+      "description": "High means work is seriously disrupted or cannot wait; routine means work can continue and the issue can wait. Urgency is not an SLA deadline."
+    },
+    "suspected_active_compromise": {
+      "type": "boolean_or_null",
+      "description": "True only if the message describes suspected active compromise."
+    },
+    "critical_service_outage_no_workaround": {
+      "type": "boolean_or_null",
+      "description": "True only if a critical service is completely unavailable and no viable workaround exists."
+    },
+    "serious_multi_user_disruption": {
+      "type": "boolean_or_null",
+      "description": "True only if multiple users are seriously affected and the business is not fully stopped."
+    },
+    "critical_business_task_blocked": {
+      "type": "boolean_or_null",
+      "description": "True only if a critical business task is blocked without a workaround, even if only one user is affected."
+    }
+  },
+  "override_rules": [
+    {
+      "id": "P1_ACTIVE_COMPROMISE",
+      "match": {
+        "suspected_active_compromise": true
+      },
+      "priority": "P1",
+      "source": "SEC-003.3",
+      "basis": "existing_corpus"
+    },
+    {
+      "id": "P1_CRITICAL_SERVICE_OUTAGE",
+      "match": {
+        "case_type": "incident",
+        "critical_service_outage_no_workaround": true
+      },
+      "priority": "P1",
+      "source": "Rheinbridge Priority Policy v1.0 (synthetic design)",
+      "basis": "new_synthetic_rule"
+    },
+    {
+      "id": "P2_MULTI_USER_DISRUPTION",
+      "match": {
+        "case_type": "incident",
+        "serious_multi_user_disruption": true
+      },
+      "priority": "P2",
+      "source": "ITSM-002.1",
+      "basis": "existing_corpus"
+    },
+    {
+      "id": "P2_CRITICAL_BUSINESS_TASK",
+      "match": {
+        "case_type": "incident",
+        "critical_business_task_blocked": true
+      },
+      "priority": "P2",
+      "source": "Rheinbridge Priority Policy v1.0 (synthetic design)",
+      "basis": "new_synthetic_rule"
+    },
+    {
+      "id": "P4_GENERAL_REQUEST",
+      "match": {
+        "case_type": "general_request"
+      },
+      "priority": "P4",
+      "source": "ITSM-002.2",
+      "basis": "existing_corpus"
+    }
+  ],
+  "incident_matrix": {
+    "source": "Rheinbridge Priority Policy v1.0 (synthetic design)",
+    "basis": "new_synthetic_rule",
+    "rows": {
+      "single_user": {
+        "routine": "P3",
+        "high": "P3"
+      },
+      "multiple_users": {
+        "routine": "P3",
+        "high": "P2"
+      },
+      "business_wide": {
+        "routine": "P2",
+        "high": "P2"
+      }
+    },
+    "rule_id": "INCIDENT_MATRIX"
+  },
+  "fallback": {
+    "status": "needs_clarification",
+    "priority": null,
+    "description": "Ask one targeted question for the missing fact that could change the priority. If the provided facts conflict, ask to resolve the conflict instead of choosing a priority."
+  },
+  "output": {
+    "fields": [
+      "status",
+      "priority",
+      "rule_id",
+      "source",
+      "missing_fields"
+    ],
+    "statuses": [
+      "classified",
+      "needs_clarification"
+    ]
+  },
+  "examples": [
+    {
+      "input": {
+        "case_type": "incident",
+        "suspected_active_compromise": true
+      },
+      "expected_priority": "P1"
+    },
+    {
+      "input": {
+        "case_type": "incident",
+        "critical_service_outage_no_workaround": true
+      },
+      "expected_priority": "P1"
+    },
+    {
+      "input": {
+        "case_type": "incident",
+        "impact": "multiple_users",
+        "urgency": "high",
+        "serious_multi_user_disruption": true
+      },
+      "expected_priority": "P2"
+    },
+    {
+      "input": {
+        "case_type": "incident",
+        "impact": "single_user",
+        "urgency": "high",
+        "critical_business_task_blocked": true
+      },
+      "expected_priority": "P2"
+    },
+    {
+      "input": {
+        "case_type": "incident",
+        "impact": "single_user",
+        "urgency": "high",
+        "critical_business_task_blocked": false
+      },
+      "expected_priority": "P3"
+    },
+    {
+      "input": {
+        "case_type": "general_request"
+      },
+      "expected_priority": "P4"
+    },
+    {
+      "input": {
+        "case_type": "incident",
+        "impact": "single_user"
+      },
+      "expected_priority": null,
+      "expected_status": "needs_clarification"
+    }
+  ]
+}

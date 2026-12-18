@@ -1,0 +1,8 @@
+-r requirements.txt
+# Docling ingestion (versions verified on Windows 11, Python 3.12)
+docling==2.159.0
+docling-core==2.110.0
+docling-parse==7.29.1
+docling-ibm-models==4.0.5
+mail-parser==4.15.0
+pypdfium2==5.15.2

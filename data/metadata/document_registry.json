@@ -1,0 +1,638 @@
+[
+  {
+    "id": "POL-001",
+    "language": "EN",
+    "format": "pdf",
+    "title": "IT Acceptable Use Policy",
+    "path": "corpus/pdf/POL-001.pdf",
+    "version": "1.0",
+    "effective_date": "2026-12-01",
+    "related_documents": [
+      "POL-002",
+      "POL-003"
+    ],
+    "section_ids": [
+      "POL-001.1",
+      "POL-001.2",
+      "POL-001.3"
+    ]
+  },
+  {
+    "id": "POL-002",
+    "language": "DE",
+    "format": "pdf",
+    "title": "Richtlinie für mobiles Arbeiten",
+    "path": "corpus/pdf/POL-002.pdf",
+    "version": "1.0",
+    "effective_date": "2026-12-01",
+    "related_documents": [
+      "POL-001",
+      "POL-003"
+    ],
+    "section_ids": [
+      "POL-002.1",
+      "POL-002.2",
+      "POL-002.3"
+    ]
+  },
+  {
+    "id": "POL-003",
+    "language": "EN",
+    "format": "docx",
+    "title": "IT Equipment and Asset Policy",
+    "path": "corpus/docx/POL-003.docx",
+    "version": "1.0",
+    "effective_date": "2026-12-01",
+    "related_documents": [
+      "POL-001",
+      "POL-002"
+    ],
+    "section_ids": [
+      "POL-003.1",
+      "POL-003.2",
+      "POL-003.3"
+    ]
+  },
+  {
+    "id": "NET-001",
+    "language": "EN",
+    "format": "pdf",
+    "title": "Corporate Network Architecture",
+    "path": "corpus/pdf/NET-001.pdf",
+    "version": "1.0",
+    "effective_date": "2026-12-01",
+    "related_documents": [
+      "NET-002",
+      "NET-003",
+      "NET-004"
+    ],
+    "section_ids": [
+      "NET-001.1",
+      "NET-001.2",
+      "NET-001.3"
+    ]
+  },
+  {
+    "id": "NET-002",
+    "language": "DE",
+    "format": "pdf",
+    "title": "VPN-Einrichtung und Fehlerbehebung",
+    "path": "corpus/pdf/NET-002.pdf",
+    "version": "1.0",
+    "effective_date": "2026-12-01",
+    "related_documents": [
+      "NET-001",
+      "NET-003",
+      "NET-004"
+    ],
+    "section_ids": [
+      "NET-002.1",
+      "NET-002.2",
+      "NET-002.3"
+    ]
+  },
+  {
+    "id": "NET-003",
+    "language": "DE",
+    "format": "html",
+    "title": "WLAN-Konfiguration im Unternehmen",
+    "path": "corpus/html/NET-003.html",
+    "version": "1.0",
+    "effective_date": "2026-12-01",
+    "related_documents": [
+      "NET-001",
+      "NET-002",
+      "NET-004"
+    ],
+    "section_ids": [
+      "NET-003.1",
+      "NET-003.2",
+      "NET-003.3"
+    ]
+  },
+  {
+    "id": "NET-004",
+    "language": "EN",
+    "format": "xlsx",
+    "title": "Network Error Code Reference",
+    "path": "corpus/xlsx/NET-004.xlsx",
+    "version": "1.0",
+    "effective_date": "2026-12-01",
+    "related_documents": [
+      "NET-001",
+      "NET-002",
+      "NET-003"
+    ],
+    "section_ids": [
+      "NET-004.1",
+      "NET-004.2",
+      "NET-004.3"
+    ]
+  },
+  {
+    "id": "IAM-001",
+    "language": "EN",
+    "format": "pdf",
+    "title": "Identity and Access Management Policy",
+    "path": "corpus/pdf/IAM-001.pdf",
+    "version": "1.0",
+    "effective_date": "2026-12-01",
+    "related_documents": [
+      "IAM-002",
+      "IAM-003",
+      "IAM-004"
+    ],
+    "section_ids": [
+      "IAM-001.1",
+      "IAM-001.2",
+      "IAM-001.3"
+    ]
+  },
+  {
+    "id": "IAM-002",
+    "language": "DE",
+    "format": "pdf",
+    "title": "Passwortverwaltung und Kontowiederherstellung",
+    "path": "corpus/pdf/IAM-002.pdf",
+    "version": "1.0",
+    "effective_date": "2026-12-01",
+    "related_documents": [
+      "IAM-001",
+      "IAM-003",
+      "IAM-004"
+    ],
+    "section_ids": [
+      "IAM-002.1",
+      "IAM-002.2",
+      "IAM-002.3"
+    ]
+  },
+  {
+    "id": "IAM-003",
+    "language": "EN",
+    "format": "md",
+    "title": "Multi-Factor Authentication Guide",
+    "path": "corpus/markdown/IAM-003.md",
+    "version": "1.0",
+    "effective_date": "2026-12-01",
+    "related_documents": [
+      "IAM-001",
+      "IAM-002",
+      "IAM-004"
+    ],
+    "section_ids": [
+      "IAM-003.1",
+      "IAM-003.2",
+      "IAM-003.3"
+    ]
+  },
+  {
+    "id": "IAM-004",
+    "language": "DE",
+    "format": "docx",
+    "title": "Berechtigungsanträge und Rollenverwaltung",
+    "path": "corpus/docx/IAM-004.docx",
+    "version": "1.0",
+    "effective_date": "2026-12-01",
+    "related_documents": [
+      "IAM-001",
+      "IAM-002",
+      "IAM-003"
+    ],
+    "section_ids": [
+      "IAM-004.1",
+      "IAM-004.2",
+      "IAM-004.3"
+    ]
+  },
+  {
+    "id": "SEC-001",
+    "language": "EN",
+    "format": "pdf",
+    "title": "Information Security Policy",
+    "path": "corpus/pdf/SEC-001.pdf",
+    "version": "1.0",
+    "effective_date": "2026-12-01",
+    "related_documents": [
+      "SEC-002",
+      "SEC-003",
+      "SEC-004"
+    ],
+    "section_ids": [
+      "SEC-001.1",
+      "SEC-001.2",
+      "SEC-001.3"
+    ]
+  },
+  {
+    "id": "SEC-002",
+    "language": "DE",
+    "format": "pdf",
+    "title": "Umgang mit Phishing-E-Mails",
+    "path": "corpus/pdf/SEC-002.pdf",
+    "version": "1.0",
+    "effective_date": "2026-12-01",
+    "related_documents": [
+      "SEC-001",
+      "SEC-003",
+      "SEC-004"
+    ],
+    "section_ids": [
+      "SEC-002.1",
+      "SEC-002.2",
+      "SEC-002.3"
+    ]
+  },
+  {
+    "id": "SEC-003",
+    "language": "EN",
+    "format": "pdf",
+    "title": "Security Incident Response Handbook",
+    "path": "corpus/pdf/SEC-003.pdf",
+    "version": "1.0",
+    "effective_date": "2026-12-01",
+    "related_documents": [
+      "SEC-001",
+      "SEC-002",
+      "SEC-004"
+    ],
+    "section_ids": [
+      "SEC-003.1",
+      "SEC-003.2",
+      "SEC-003.3"
+    ]
+  },
+  {
+    "id": "SEC-004",
+    "language": "DE",
+    "format": "md",
+    "title": "Sicherheitsrichtlinien für Endgeräte",
+    "path": "corpus/markdown/SEC-004.md",
+    "version": "1.0",
+    "effective_date": "2026-12-01",
+    "related_documents": [
+      "SEC-001",
+      "SEC-002",
+      "SEC-003"
+    ],
+    "section_ids": [
+      "SEC-004.1",
+      "SEC-004.2",
+      "SEC-004.3"
+    ]
+  },
+  {
+    "id": "HW-001",
+    "language": "EN",
+    "format": "pdf",
+    "title": "Laptop and Workstation Support Guide",
+    "path": "corpus/pdf/HW-001.pdf",
+    "version": "1.0",
+    "effective_date": "2026-12-01",
+    "related_documents": [
+      "HW-002",
+      "HW-003"
+    ],
+    "section_ids": [
+      "HW-001.1",
+      "HW-001.2",
+      "HW-001.3"
+    ]
+  },
+  {
+    "id": "HW-002",
+    "language": "DE",
+    "format": "docx",
+    "title": "Drucker- und Scannerprobleme",
+    "path": "corpus/docx/HW-002.docx",
+    "version": "1.0",
+    "effective_date": "2026-12-01",
+    "related_documents": [
+      "HW-001",
+      "HW-003"
+    ],
+    "section_ids": [
+      "HW-002.1",
+      "HW-002.2",
+      "HW-002.3"
+    ]
+  },
+  {
+    "id": "HW-003",
+    "language": "DE",
+    "format": "xlsx",
+    "title": "Hardwarekompatibilitätsmatrix",
+    "path": "corpus/xlsx/HW-003.xlsx",
+    "version": "1.0",
+    "effective_date": "2026-12-01",
+    "related_documents": [
+      "HW-001",
+      "HW-002"
+    ],
+    "section_ids": [
+      "HW-003.1",
+      "HW-003.2",
+      "HW-003.3"
+    ]
+  },
+  {
+    "id": "SW-001",
+    "language": "EN",
+    "format": "pdf",
+    "title": "Software Installation and Licensing",
+    "path": "corpus/pdf/SW-001.pdf",
+    "version": "1.0",
+    "effective_date": "2026-12-01",
+    "related_documents": [
+      "SW-002",
+      "SW-003"
+    ],
+    "section_ids": [
+      "SW-001.1",
+      "SW-001.2",
+      "SW-001.3"
+    ]
+  },
+  {
+    "id": "SW-002",
+    "language": "DE",
+    "format": "pdf",
+    "title": "Microsoft 365 Benutzerhandbuch",
+    "path": "corpus/pdf/SW-002.pdf",
+    "version": "1.0",
+    "effective_date": "2026-12-01",
+    "related_documents": [
+      "SW-001",
+      "SW-003"
+    ],
+    "section_ids": [
+      "SW-002.1",
+      "SW-002.2",
+      "SW-002.3"
+    ]
+  },
+  {
+    "id": "SW-003",
+    "language": "EN",
+    "format": "md",
+    "title": "Software Update and Patch Management",
+    "path": "corpus/markdown/SW-003.md",
+    "version": "1.0",
+    "effective_date": "2026-12-01",
+    "related_documents": [
+      "SW-001",
+      "SW-002"
+    ],
+    "section_ids": [
+      "SW-003.1",
+      "SW-003.2",
+      "SW-003.3"
+    ]
+  },
+  {
+    "id": "EMP-001",
+    "language": "EN",
+    "format": "pdf",
+    "title": "IT Onboarding Handbook",
+    "path": "corpus/pdf/EMP-001.pdf",
+    "version": "1.0",
+    "effective_date": "2026-12-01",
+    "related_documents": [
+      "EMP-002",
+      "EMP-003"
+    ],
+    "section_ids": [
+      "EMP-001.1",
+      "EMP-001.2",
+      "EMP-001.3"
+    ]
+  },
+  {
+    "id": "EMP-002",
+    "language": "DE",
+    "format": "docx",
+    "title": "IT-Offboarding-Prozess",
+    "path": "corpus/docx/EMP-002.docx",
+    "version": "1.0",
+    "effective_date": "2026-12-01",
+    "related_documents": [
+      "EMP-001",
+      "EMP-003"
+    ],
+    "section_ids": [
+      "EMP-002.1",
+      "EMP-002.2",
+      "EMP-002.3"
+    ]
+  },
+  {
+    "id": "EMP-003",
+    "language": "DE",
+    "format": "md",
+    "title": "Abteilungswechsel und Zugriffsanpassung",
+    "path": "corpus/markdown/EMP-003.md",
+    "version": "1.0",
+    "effective_date": "2026-12-01",
+    "related_documents": [
+      "EMP-001",
+      "EMP-002"
+    ],
+    "section_ids": [
+      "EMP-003.1",
+      "EMP-003.2",
+      "EMP-003.3"
+    ]
+  },
+  {
+    "id": "DATA-001",
+    "language": "EN",
+    "format": "pdf",
+    "title": "Data Classification and Storage Policy",
+    "path": "corpus/pdf/DATA-001.pdf",
+    "version": "1.0",
+    "effective_date": "2026-12-01",
+    "related_documents": [
+      "DATA-002"
+    ],
+    "section_ids": [
+      "DATA-001.1",
+      "DATA-001.2",
+      "DATA-001.3"
+    ]
+  },
+  {
+    "id": "DATA-002",
+    "language": "DE",
+    "format": "pdf",
+    "title": "Datensicherung und Wiederherstellung",
+    "path": "corpus/pdf/DATA-002.pdf",
+    "version": "1.0",
+    "effective_date": "2026-12-01",
+    "related_documents": [
+      "DATA-001"
+    ],
+    "section_ids": [
+      "DATA-002.1",
+      "DATA-002.2",
+      "DATA-002.3"
+    ]
+  },
+  {
+    "id": "ITSM-001",
+    "language": "EN",
+    "format": "docx",
+    "title": "IT Service Desk and SLA Handbook",
+    "path": "corpus/docx/ITSM-001.docx",
+    "version": "1.0",
+    "effective_date": "2026-12-01",
+    "related_documents": [
+      "ITSM-002"
+    ],
+    "section_ids": [
+      "ITSM-001.1",
+      "ITSM-001.2",
+      "ITSM-001.3"
+    ]
+  },
+  {
+    "id": "ITSM-002",
+    "language": "DE",
+    "format": "html",
+    "title": "Ticketpriorisierung und Eskalationsverfahren",
+    "path": "corpus/html/ITSM-002.html",
+    "version": "1.0",
+    "effective_date": "2026-12-01",
+    "related_documents": [
+      "ITSM-001"
+    ],
+    "section_ids": [
+      "ITSM-002.1",
+      "ITSM-002.2",
+      "ITSM-002.3"
+    ]
+  },
+  {
+    "id": "FAQ-001",
+    "language": "EN",
+    "format": "html",
+    "title": "IT Support Knowledge Base",
+    "path": "corpus/html/FAQ-001.html",
+    "version": "1.0",
+    "effective_date": "2026-12-01",
+    "related_documents": [
+      "FAQ-002"
+    ],
+    "section_ids": [
+      "FAQ-001.1",
+      "FAQ-001.2",
+      "FAQ-001.3"
+    ]
+  },
+  {
+    "id": "FAQ-002",
+    "language": "EN",
+    "format": "md",
+    "title": "Common IT Troubleshooting Scenarios",
+    "path": "corpus/markdown/FAQ-002.md",
+    "version": "1.0",
+    "effective_date": "2026-12-01",
+    "related_documents": [
+      "FAQ-001"
+    ],
+    "section_ids": [
+      "FAQ-002.1",
+      "FAQ-002.2",
+      "FAQ-002.3"
+    ]
+  },
+  {
+    "id": "FAQ-003",
+    "language": "EN",
+    "format": "md",
+    "title": "Wi-Fi Connected but No Internet (Windows)",
+    "path": "corpus/markdown/FAQ-003.md",
+    "version": "1.1",
+    "effective_date": "2026-12-17",
+    "related_documents": [
+      "FAQ-001",
+      "FAQ-002",
+      "NET-003"
+    ],
+    "section_ids": [
+      "FAQ-003.1",
+      "FAQ-003.2",
+      "FAQ-003.3"
+    ]
+  },
+  {
+    "id": "FAQ-004",
+    "language": "EN",
+    "format": "md",
+    "title": "Excel File Locked for Editing",
+    "path": "corpus/markdown/FAQ-004.md",
+    "version": "1.0",
+    "effective_date": "2026-12-17",
+    "related_documents": [
+      "FAQ-001"
+    ],
+    "section_ids": [
+      "FAQ-004.1",
+      "FAQ-004.2",
+      "FAQ-004.3"
+    ]
+  },
+  {
+    "id": "FAQ-005",
+    "language": "EN",
+    "format": "md",
+    "title": "Word Document Opens in Protected View",
+    "path": "corpus/markdown/FAQ-005.md",
+    "version": "1.0",
+    "effective_date": "2026-12-17",
+    "related_documents": [
+      "SEC-002",
+      "FAQ-001"
+    ],
+    "section_ids": [
+      "FAQ-005.1",
+      "FAQ-005.2",
+      "FAQ-005.3"
+    ]
+  },
+  {
+    "id": "FAQ-006",
+    "language": "EN",
+    "format": "md",
+    "title": "Classic Outlook Shows Working Offline",
+    "path": "corpus/markdown/FAQ-006.md",
+    "version": "1.0",
+    "effective_date": "2026-12-17",
+    "related_documents": [
+      "FAQ-003",
+      "FAQ-001"
+    ],
+    "section_ids": [
+      "FAQ-006.1",
+      "FAQ-006.2",
+      "FAQ-006.3"
+    ]
+  },
+  {
+    "id": "FAQ-007",
+    "language": "EN",
+    "format": "md",
+    "title": "Teams Microphone Not Working",
+    "path": "corpus/markdown/FAQ-007.md",
+    "version": "1.0",
+    "effective_date": "2026-12-17",
+    "related_documents": [
+      "FAQ-002",
+      "HW-001"
+    ],
+    "section_ids": [
+      "FAQ-007.1",
+      "FAQ-007.2",
+      "FAQ-007.3"
+    ]
+  }
+]

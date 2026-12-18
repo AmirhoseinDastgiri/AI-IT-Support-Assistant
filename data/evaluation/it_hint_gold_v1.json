@@ -1,0 +1,38 @@
+{
+  "synthetic": true,
+  "cases": [
+    {
+      "id": "de-noisy-ocr-disk",
+      "ticket": {
+        "title": "Speichern geht nicht",
+        "description": "Beim Speichern in Excel kommt eine Meldung, Screenshot anbei."
+      },
+      "feedback": null,
+      "ocr_lines": {
+        "1": [
+          "Mlcrosoft Exce1",
+          "Spe1cher fast voII",
+          "Laufwerk C: 0,4 GB frel von 237 GB",
+          "Datei konnte nlcht gespe1chert werden",
+          "OK"
+        ]
+      }
+    },
+    {
+      "id": "en-noisy-ocr-garbled",
+      "ticket": {
+        "title": "Finance app error",
+        "description": "An error popped up when I opened the finance app. Screenshot attached."
+      },
+      "feedback": null,
+      "ocr_lines": {
+        "1": [
+          "F1n@nce ~ P0rt@l",
+          "Err0r 0x8??7F",
+          "c@n#ot ~~ l0@d ???",
+          "#~ R? FIN ?-? 4"
+        ]
+      }
+    }
+  ]
+}

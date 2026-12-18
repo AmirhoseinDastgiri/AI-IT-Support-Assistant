@@ -1,0 +1,21 @@
+{
+  "_note": "SYNTHETIC TEST DATA ONLY. Two made-up tickets for testing the lookup_ticket_status tool. Not from any real ticket system.",
+  "tickets": [
+    {
+      "ticket_id": "TEST-1001",
+      "status": "In Bearbeitung",
+      "priority": "P2",
+      "summary": "Testticket: VPN-Verbindung bricht ab",
+      "assigned_group": "Service Desk (Test)",
+      "last_update": "2026-12-10"
+    },
+    {
+      "ticket_id": "TEST-1002",
+      "status": "Gelöst",
+      "priority": "P4",
+      "summary": "Testticket: Zugriff auf Teamlaufwerk beantragt",
+      "assigned_group": "IT Operations (Test)",
+      "last_update": "2026-12-08"
+    }
+  ]
+}
