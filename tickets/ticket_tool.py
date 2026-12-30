@@ -18,6 +18,7 @@ from langchain_openai import ChatOpenAI
 
 from main.search_chunks import OPENROUTER_BASE_URL, read_setting
 from tickets.ticket_store import ID_PREFIX, PRIORITY_PENDING, TicketStore, configured_db
+from prompts import load_prompt
 
 TICKETS_FILE = Path(__file__).resolve().parents[1] / "test_data" / "test_tickets.json"
 FIXTURE_PREFIX = "TEST-"  # IDs answered from TICKETS_FILE
@@ -28,17 +29,7 @@ QUESTIONS = [
 ]
 MAX_TOOL_ROUNDS = 3
 
-SYSTEM_PROMPT = (
-    "Du bist ein IT-Support-Assistent. Antworte immer auf Deutsch.\n"
-    "Für Fragen zum Status eines Tickets rufe das Tool lookup_ticket_status mit "
-    "der Ticket-ID aus der Frage auf.\n"
-    "Nenne nur Angaben, die das Tool zurückgibt. Wenn das Tool kein Ticket "
-    "findet, sage klar, dass zu dieser Ticket-ID kein Ticket gefunden wurde, "
-    "und erfinde keinen Status.\n"
-    "Liefert das Tool \"priority_status\": \"pending_review\", ist die Priorität noch "
-    "nicht festgelegt und wird von der IT geprüft: sage das, nenne keine Priorität "
-    "und keine Frist."
-)
+SYSTEM_PROMPT = load_prompt("ticket_lookup_system.txt")
 
 
 def load_tickets():

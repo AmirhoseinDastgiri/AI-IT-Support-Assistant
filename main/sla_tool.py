@@ -17,22 +17,13 @@ from langchain_openai import ChatOpenAI
 
 from main.search_chunks import OPENROUTER_BASE_URL, read_setting
 from main.sla import BERLIN, first_response_due
+from prompts import load_prompt
 
 DEMO_HOLIDAYS = []  # empty for this demo
 GERMAN_WEEKDAYS = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"]
 MAX_TOOL_ROUNDS = 3
 
-SYSTEM_PROMPT = (
-    "Du bist ein IT-Support-Assistent. Antworte immer auf Deutsch.\n"
-    "Für Fragen, bis wann die erste Antwort auf ein Ticket fällig ist, rufe das "
-    "Tool calculate_sla_deadline auf.\n"
-    "Das Tool braucht die Priorität (P1 bis P4) und den Erstellungszeitpunkt des "
-    "Tickets. Übernimm beide nur, wenn sie ausdrücklich in der Nachricht stehen. "
-    "Fehlt eines davon, rufe das Tool nicht auf, erfinde nichts und stelle genau "
-    "eine Rückfrage nach der fehlenden Angabe.\n"
-    "Nenne die Fälligkeit genau so, wie das Tool sie liefert (Wochentag, Datum, "
-    "Uhrzeit, Berliner Zeit)."
-)
+SYSTEM_PROMPT = load_prompt("sla_tool_system.txt")
 
 
 @tool

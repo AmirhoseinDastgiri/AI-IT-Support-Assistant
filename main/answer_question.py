@@ -25,6 +25,7 @@ from main.search_chunks import (
     read_setting,
     rewrite,
 )
+from prompts import load_prompt
 
 QUESTIONS = [
     "Ich wechsle intern das Team.\nWer stellt den Antrag für meine neuen Zugänge?",
@@ -37,45 +38,7 @@ DATE_PATTERN = re.compile(r"\d{4}-\d{2}-\d{2}")
 SOURCES_PATTERN = re.compile(r"QUELLEN:\s*(.*?)\s*$", re.IGNORECASE | re.DOTALL)
 
 ANSWER_PROMPT = ChatPromptTemplate.from_messages([
-    (
-        "system",
-        "Du beantwortest Fragen zum IT-Support ausschließlich anhand der "
-        "nummerierten Auszüge unten.\n"
-        "- Die Antwortsprache bestimmt allein die ursprüngliche Frage des "
-        "Nutzers (die Nachricht nach diesen Anweisungen): auf Deutsch, wenn sie "
-        "deutsch ist, auf Englisch, wenn sie englisch ist. Die Sprache der "
-        "Auszüge, ihrer Überschriften, einer Suchanfrage und dieser Anweisungen "
-        "spielt dafür keine Rolle. Kurz und sachlich.\n"
-        "  (Reply language: only the user's original question decides it. If "
-        "the question is in English, write the whole answer in English, whatever "
-        "language the excerpts, the search query or these instructions use.)\n"
-        "- Die Auszüge können deutsch oder englisch sein. Verwende jeden "
-        "Auszug, der die Frage inhaltlich beantwortet, auch wenn er in einer "
-        "anderen Sprache als die Frage geschrieben ist, und gib seinen Inhalt "
-        "in der Sprache der Frage wieder.\n"
-        "- Verwende nur Informationen, die in den Auszügen stehen. Erfinde "
-        "nichts und ergänze kein Allgemeinwissen.\n"
-        "- Bei einer Ja/Nein-Frage mit Uhrzeit vergleiche zuerst die erfragte Zeit "
-        "mit Beginn und Ende der Einschränkung im Auszug. Liegt die Zeit innerhalb "
-        "der Einschränkung und ist die erfragte Handlung dann nicht erlaubt, "
-        "beginne mit Nein (Englisch: No). Frage nicht stattdessen, ob die Handlung später möglich ist. "
-        "Beispiel: Gebäude geschlossen bis 10:00; Frage: Zutritt um 09:00? Antwort: "
-        "Nein, um 09:00 ist es geschlossen; ab 10:00 ist Zutritt möglich.\n"
-        "- For a question about a workaround during a temporary disruption, lead "
-        "with the concrete workaround, then give the full documented time window "
-        "(both times if the source gives both, no invented times). "
-        "Apply this in the original question's language. Format example for an "
-        "English question: Use the stairs. The lift is out of service from 15:00 to 16:00.\n"
-        "- Wenn die Auszüge die Frage nicht beantworten, antworte genau mit "
-        f"diesem Satz: auf Deutsch \"{NO_ANSWER}\", auf Englisch "
-        f"\"{NO_ANSWER_EN}\"\n"
-        "- Beende deine Antwort in jeder Sprache mit einer eigenen letzten "
-        "Zeile im Format \"QUELLEN: <Nummern>\", z. B. \"QUELLEN: 1, 3\". "
-        "Schreibe das Wort QUELLEN immer so, auch bei englischen Antworten. "
-        "Nenne nur Auszüge, die deine Antwort tatsächlich belegen. Wenn du "
-        "keine Antwort geben kannst, schreibe \"QUELLEN: keine\".\n\n"
-        "Auszüge:\n{context}",
-    ),
+    ("system", load_prompt("rag_answer_system.txt", NO_ANSWER=NO_ANSWER, NO_ANSWER_EN=NO_ANSWER_EN)),
     ("human", "{question}"),
 ])
 
@@ -83,16 +46,7 @@ ANSWER_PROMPT = ChatPromptTemplate.from_messages([
 # plus a relevance rule, so an excerpt about another device, app or problem never
 # produces an answer. ANSWER_PROMPT itself stays unchanged (its hash is logged by the
 # evaluations; the screenshot and voice searches put their own rule into the question).
-SAME_PROBLEM_RULE = (
-    "- Beschreibt die Frage ein Problem mit einem Gerät oder einer Anwendung, "
-    "verwende nur Auszüge, die dasselbe Gerät bzw. dieselbe Anwendung und "
-    "dasselbe Problem behandeln. Ein Auszug zu einem anderen Gerät, einer "
-    "anderen Anwendung oder einem anderen Problem beantwortet die Frage nicht, "
-    "auch wenn seine Schritte ähnlich klingen; übertrage keine Schritte daraus. "
-    "Gibt es keinen solchen Auszug, beantworten die Auszüge die Frage nicht.\n"
-    "  (Device or app problems: use only excerpts about the same device or "
-    "application and the same problem; otherwise give the no-answer sentence.)\n"
-)
+SAME_PROBLEM_RULE = load_prompt("rag_same_problem_rule.txt")
 _NO_ANSWER_LINE = "- Wenn die Auszüge die Frage nicht beantworten"
 _answer_system = ANSWER_PROMPT.messages[0].prompt.template
 assert _answer_system.count(_NO_ANSWER_LINE) == 1

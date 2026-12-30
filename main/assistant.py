@@ -31,32 +31,11 @@ from tickets import ticket_sla_tool
 from tickets import ticket_tool
 from main.answer_question import ANSWER_PROMPT, CHAT_ANSWER_PROMPT, format_context, retrieve, source_label, split_sources
 from main.search_chunks import OPENROUTER_BASE_URL, REWRITE_TAG, build_rewriter, open_index, read_setting, rewrite
+from prompts import load_prompt
 
 MAX_TOOL_ROUNDS = 3
 
-ROUTER_PROMPT = (
-    "You route messages for a German IT support assistant. Choose exactly one path:\n"
-    "- rag: a question about IT policies, procedures, rules or documentation "
-    "(for example who requests access, how something works, what a rule says). "
-    "This includes questions whether something is allowed, possible or available "
-    "at a given date or time (for example whether files can be edited, a service "
-    "is reachable or an office is open at that time). "
-    "Also choose rag when the user asks for troubleshooting steps or self-help "
-    "(what to check, what to do, how to fix it), even if the message describes "
-    "an incident or a problem (for example: my keyboard does not work, what should I do?).\n"
-    "- ticket: a question about the current status of an existing ticket, "
-    "usually with or about a ticket ID.\n"
-    "- priority: the user reports a new incident or request (a problem description) "
-    "without asking what to check or do, or asks which priority a problem or request "
-    "should get. An explicit priority question stays priority even if it names a problem.\n"
-    "- sla: the user asks by when the first response to a ticket is due, or for a "
-    "response deadline, even if the needed details are missing. Also choose sla when "
-    "the message is only a date and/or time with no question or request "
-    "(for example a creation time sent on its own). A date or time inside any other "
-    "question does not make it an sla request: choose sla only when the user asks "
-    "about a ticket's response deadline.\n"
-    "Route by what the user wants, not by which details are present."
-)
+ROUTER_PROMPT = load_prompt("router_system.txt")
 
 SLA_CLARIFICATION = (
     "Bitte sende deine SLA-Anfrage vollständig in einer Nachricht: die Priorität "
@@ -65,11 +44,7 @@ SLA_CLARIFICATION = (
     "Bis wann muss die erste Antwort kommen?“"
 )
 
-MISSING_INPUT_RULE = (
-    "Zusatzregel: Wenn eine Angabe fehlt, die das Tool braucht, rufe das Tool "
-    "nicht auf, erfinde nichts und stelle genau eine Rückfrage nach der "
-    "fehlenden Angabe."
-)
+MISSING_INPUT_RULE = load_prompt("missing_tool_input_rule.txt")
 
 TOOL_PATHS = {  # path: (tools bound on that path, system prompt)
     "ticket": ([ticket_tool.lookup_ticket_status], ticket_tool.SYSTEM_PROMPT),

@@ -22,6 +22,7 @@ from langchain_core.prompts import ChatPromptTemplate
 from langchain_openai import ChatOpenAI
 
 from main.ingest import load_corpus, problem_records
+from prompts import load_prompt
 
 EMBEDDING_MODEL = "openai/text-embedding-3-small"
 OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
@@ -36,17 +37,7 @@ TOP_K = 3
 EMBED_BATCH = 64
 
 REWRITE_PROMPT = ChatPromptTemplate.from_messages([
-    (
-        "system",
-        "You rewrite user questions into a single search query for an IT support "
-        "knowledge base. Rules:\n"
-        "- Return exactly one search query on one line, nothing else.\n"
-        "- Keep the language of the question.\n"
-        "- Keep the intent unchanged.\n"
-        "- Do not answer the question.\n"
-        "- Do not add facts, names, systems or details that are not in the question.\n"
-        "- No quotes, labels, explanations or lists.",
-    ),
+    ("system", load_prompt("query_rewrite_system.txt")),
     ("human", "{question}"),
 ])
 

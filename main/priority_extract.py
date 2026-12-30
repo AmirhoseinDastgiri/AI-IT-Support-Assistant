@@ -43,6 +43,7 @@ from langchain_openai import ChatOpenAI
 from pydantic import BaseModel, Field, ValidationError, create_model, model_validator
 
 from main.search_chunks import OPENROUTER_BASE_URL, read_setting
+from prompts import load_prompt
 
 ROOT = Path(__file__).resolve().parents[1]
 POLICY = json.loads((ROOT / "data" / "metadata" / "ticket_priority_policy.json").read_text(encoding="utf-8"))
@@ -61,30 +62,7 @@ OUTAGE_PARTS = {
 OVERRIDE_FIELDS = [name for name, spec in INPUTS.items() if spec.get("type") == "boolean_or_null" and name != OUTAGE_FLAG]
 DEFAULT_CASES = ["PRIO-010", "PRIO-012", "PRIO-003"]
 
-EXTRACT_PROMPT = (
-    "You extract facts from one IT support message for a priority policy. You never assign a priority.\n"
-    "For each field:\n"
-    "- status \"stated\": the message states the value. Set value and copy the exact words from the message "
-    "that state it into quote, character for character, in the message's language. Do not translate, "
-    "shorten inside the words or paraphrase.\n"
-    "- status \"unknown\": the message does not state it, or the user says they do not know. value and quote are null. "
-    "Never infer a value from silence or from what is typical.\n"
-    "- status \"conflicting\": the message states contradicting values. value is null; copy each contradicting "
-    "passage exactly into conflict_quotes.\n"
-    "Override flags are true only when the message describes that situation; false only when the message rules it "
-    "out explicitly; otherwise unknown.\n"
-    "Impact (who is affected): do not decide it. In impact_statements, list EVERY explicit statement about who or how "
-    "many are affected, even if statements contradict each other, each with the exact words as quote:\n"
-    "- kind \"affected\": the statement says this scope is affected: single_user (only the user or only their own "
-    "device), multiple_users (several people, a team, a department), business_wide (the whole company or business).\n"
-    "- kind \"not_affected\": the statement rules a scope out, for example 'other departments are not affected' "
-    "rules out business_wide.\n"
-    "- kind \"unknown\": the user says they do not know who else is affected; scope is null.\n"
-    "Critical outage: do not decide it. For each of critical_service, complete_outage and no_viable_workaround, copy "
-    "the exact words that state that fact into quote, or set quote to null if the message does not state it. "
-    "Only quote words that say it directly; never infer it from how bad the problem sounds.\n"
-    "Never add a statement that is not in the message."
-)
+EXTRACT_PROMPT = load_prompt("priority_fact_extraction.txt")
 
 
 def fact_model(name, value_type, description):

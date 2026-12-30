@@ -26,6 +26,7 @@ from langchain_openai import ChatOpenAI
 from pydantic import Field, create_model
 
 from main.search_chunks import OPENROUTER_BASE_URL, read_setting
+from prompts import load_prompt
 
 POLICY_FILE = Path(__file__).resolve().parents[1] / "data" / "metadata" / "ticket_priority_policy.json"
 POLICY = json.loads(POLICY_FILE.read_text(encoding="utf-8"))
@@ -142,17 +143,7 @@ classify_ticket_priority_tool = StructuredTool.from_function(
     args_schema=build_args_schema(),
 )
 
-SYSTEM_PROMPT = (
-    "Du bist ein IT-Support-Assistent. Antworte immer auf Deutsch.\n"
-    "Um die Priorität eines Tickets zu bestimmen, rufe das Tool "
-    "classify_ticket_priority auf. Übergib nur Fakten, die in der Nachricht "
-    "ausdrücklich stehen; lass alles andere leer (null). Rate nichts.\n"
-    "Nenne die Priorität, die Regel-ID und die Quelle genau so, wie das Tool sie "
-    "liefert. Wenn das Tool needs_clarification zurückgibt, nenne keine "
-    "Priorität, sondern stelle genau eine gezielte Rückfrage zu den fehlenden "
-    "oder widersprüchlichen Angaben.\n"
-    "Nenne keine Reaktionszeiten oder SLA-Fristen."
-)
+SYSTEM_PROMPT = load_prompt("priority_tool_system.txt")
 
 
 def run_policy_examples():

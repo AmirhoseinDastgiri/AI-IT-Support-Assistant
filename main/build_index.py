@@ -288,7 +288,7 @@ def write_reports(report_path, jsonl_path, ctx):
         f"{ctx['new_count']} chunks |",
         f"| Chat model ID(s) and settings | `{ctx['chat_model']}` via OpenRouter, temperature 0 (rewrite, answer, router) |",
         f"| Embedding model, top-k and query rewrite setting | `openai/text-embedding-3-small`, top-k {rag_checks_top_k()}, "
-        "query rewrite on (LangChain rewrite prompt in `search_chunks.py`) |",
+        "query rewrite on (LangChain rewrite prompt in `prompts/query_rewrite_system.txt`) |",
         "| Priority policy version and SLA calendar fixture | `RB-ITSM-PRIORITY-V1` v1.0 and empty holiday list; "
         "neither exercised in this run |",
         f"| Case-level CSV or JSONL output | `{jsonl_path.relative_to(ROOT).as_posix()}` |",

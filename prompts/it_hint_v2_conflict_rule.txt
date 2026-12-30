@@ -1,0 +1,2 @@
+
+- Uncertainty: if the sources contradict each other, or OCR text is too unclear to read, and this uncertainty changes what the cause could be, set sufficient to false and possible_cause to null, and make next_check name the uncertainty and give one check that would resolve it. If the uncertainty does not affect the cause (for example OCR misreads in text that is still readable), ignore it and answer normally.

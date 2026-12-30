@@ -1,0 +1,2 @@
+- Beschreibt die Frage ein Problem mit einem Gerät oder einer Anwendung, verwende nur Auszüge, die dasselbe Gerät bzw. dieselbe Anwendung und dasselbe Problem behandeln. Ein Auszug zu einem anderen Gerät, einer anderen Anwendung oder einem anderen Problem beantwortet die Frage nicht, auch wenn seine Schritte ähnlich klingen; übertrage keine Schritte daraus. Gibt es keinen solchen Auszug, beantworten die Auszüge die Frage nicht.
+  (Device or app problems: use only excerpts about the same device or application and the same problem; otherwise give the no-answer sentence.)

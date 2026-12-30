@@ -66,9 +66,22 @@ Create `.env` only once. For live chat, set `OPENROUTER_API_KEY` in that local f
 - **Voice.** Run `python -m tickets.voice_search --download` once to cache the Whisper model if you want voice input. Speech recognition and screenshot OCR run locally.
 - **IT view.** Run `python -m app.demo_auth` to generate a local password hash. Set the environment variable `IT_DEMO_PASSWORD_HASH` in the same shell before starting Streamlit. The shared demo gate is for local testing only.
 
+## Prompt management
+
+Versioned UTF-8 prompt files live in [`prompts/`](prompts/), separate from
+the Python routing, tool logic, policy rules and schemas. The loader resolves
+them relative to its own module, not the current directory. Static
+configuration markers (`[[NAME]]`) are filled once when loading; the existing
+question/context and quoted OCR/voice values are still supplied separately
+at runtime. The frozen IT hint evaluation variants are stored alongside the
+current prompt. Edit the appropriate text file to change an instruction and
+run the offline fingerprint and message-rendering tests when intentional
+prompt changes are made. Tool schemas and their descriptions remain with
+the tool definitions.
+
 ## Verification
 
-On Windows with Python 3.12, the offline test run for this portfolio version produced **300 passed, 7 skipped, 0 failed**. Five cases need a live OpenRouter API key. Two depend on a recorded usage export which is excluded from this repository.
+On Windows with Python 3.12, the offline test run for this portfolio version produced **303 passed, 7 skipped, 0 failed** (offline `unittest` discovery on 2026-12-30). Five cases need a live OpenRouter API key. Two depend on a recorded usage export which is excluded from this repository.
 
 The local ingestion check processed **39 documents into 144 chunks** with no file errors. The fixtures include PDF, DOCX, Markdown, HTML, XLSX and EML. This check covers the built-in parsers. Live answer quality, the optional Docling build and live model calls were outside this run.
 

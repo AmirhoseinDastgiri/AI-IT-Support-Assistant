@@ -16,6 +16,7 @@ from langchain_core.tools import tool
 from tickets import ticket_tool
 from main.sla_tool import calculate_sla_deadline
 from tickets.ticket_store import ID_PREFIX, PRIORITY_PENDING
+from prompts import load_prompt
 
 
 @tool
@@ -40,14 +41,4 @@ def calculate_sla_deadline_for_ticket(ticket_id: str) -> str:
     return json.dumps({"found": True, "ticket_id": ticket["ticket_id"], **result}, ensure_ascii=False)
 
 
-SYSTEM_PROMPT_ADDITION = (
-    "Gespeicherte Tickets: Nennt die Nachricht eine Ticket-ID, die mit TKT- beginnt "
-    "(zum Beispiel TKT-000001), und fragt nach der Frist für die erste Antwort, rufe "
-    "calculate_sla_deadline_for_ticket mit genau dieser ID auf. Priorität und "
-    "Erstellungszeitpunkt kommen dann aus dem gespeicherten Ticket; frage nicht danach. "
-    "Liefert das Tool \"found\": false, sage klar, dass zu dieser Ticket-ID kein Ticket "
-    "gefunden wurde, und nenne keine Frist. Liefert es \"priority_status\": "
-    "\"pending_review\", ist die Priorität noch nicht festgelegt und wird von der IT "
-    "geprüft: sage das, nenne keine Frist und kein Datum, und rufe "
-    "calculate_sla_deadline nicht mit einer angenommenen Priorität auf."
-)
+SYSTEM_PROMPT_ADDITION = load_prompt("ticket_sla_system_addition.txt")

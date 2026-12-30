@@ -1,0 +1,1 @@
+Zusatzregel: Wenn eine Angabe fehlt, die das Tool braucht, rufe das Tool nicht auf, erfinde nichts und stelle genau eine Rückfrage nach der fehlenden Angabe.
